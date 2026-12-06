@@ -10,7 +10,7 @@ class TipoSpesa {
   factory TipoSpesa.fromJson(Map<String, dynamic> json) {
     return TipoSpesa(
       idTipoSpesa: json['idTipoSpesa'] as int,
-      nome: json['descrizione'] as String,
+      nome: json['nome'] as String,
     );
   }
 

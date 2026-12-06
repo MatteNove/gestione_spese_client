@@ -38,8 +38,7 @@ class HomePageState extends State<Homepage> {
     if(_tipoSpesaList.isEmpty){
       return Text("Caricamento...");
     }
-
-    return Text("Caricamento Riuscito");
+    return Text(_tipoSpesaList[0].nome);
   }
 
 }
