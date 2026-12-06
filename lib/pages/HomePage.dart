@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:gestione_spese_client/Tables/tipo_spesa_table.dart';
 import 'package:gestione_spese_client/models/tipo_spesa.dart';
 import 'package:gestione_spese_client/services/tipo_spesa_service.dart';
 
@@ -16,7 +17,7 @@ class HomePageState extends State<Homepage> {
 
   final TipoSpesaService tipoSpesaService = TipoSpesaService();
 
-  List<TipoSpesa> _tipoSpesaList = [];
+  List<TipoSpesa> tipoSpesaList = [];
 
   @override
   void initState() {
@@ -29,16 +30,31 @@ class HomePageState extends State<Homepage> {
     List<TipoSpesa> dati = await tipoSpesaService.getAll();
 
     setState(() {
-      _tipoSpesaList = dati;
+      tipoSpesaList = dati;
     });
   }
 
+
   @override
   Widget build(BuildContext context) {
-    if(_tipoSpesaList.isEmpty){
-      return Text("Caricamento...");
-    }
-    return Text(_tipoSpesaList[0].nome);
+    return SizedBox.expand(
+      child: Column(
+        children: [
+          title(),
+          body(),
+        ],
+      ),
+    );
+  }
+
+  Widget title() {
+    return Center(
+      child: Text("Gestione Spese"),
+    );
+  }
+
+  Widget body() {
+    return TipoSpesaTable(listaTipoSpesa: tipoSpesaList);
   }
 
 }
