@@ -24,7 +24,7 @@ class UtenteService {
     }
   }
 
-  Future<Utente> create(String nome, String cognome, DateTime dataNascita) async {
+  Future<Utente> create(String nome, String cognome, String dataNascita) async {
 
     var body = { "nome" : nome, "cognome" : cognome, "dataNascita" : dataNascita };
 
@@ -45,7 +45,7 @@ class UtenteService {
     }
   }
 
-  Future<Utente> update(String nome, String cognome, DateTime dataNascita, int id) async {
+  Future<Utente> update(String nome, String cognome, String dataNascita, int id) async {
     var body = { "nome" : nome, "cognome" : cognome, "dataNascita" : dataNascita };
     
     final response = await http.put(Uri.parse("$baseUrl/create/$id"), body: body);

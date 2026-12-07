@@ -1,11 +1,11 @@
 class Utente {
-   final int? id;
+   final int? idUtente;
    final String nome;
    final String cognome;
-   final DateTime dataNascita;
+   final String dataNascita;
 
    Utente({
-     this.id,
+     this.idUtente,
      required this.nome,
      required this.cognome,
      required this.dataNascita
@@ -15,10 +15,10 @@ class Utente {
 
   factory Utente.fromJson(Map<String, dynamic> json) {
      return Utente(
-       id: json["id"] as int,
+       idUtente: json["idUtente"] as int,
        nome: json["nome"] as String,
        cognome: json["cognome"] as String,
-       dataNascita: json["dataNascita"] as DateTime,
+       dataNascita: json["dataNascita"] as String,
      );
   }
 
