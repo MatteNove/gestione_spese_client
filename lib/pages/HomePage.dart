@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:gestione_spese_client/Tables/tipo_spesa_table.dart';
 import 'package:gestione_spese_client/models/tipo_spesa.dart';
 import 'package:gestione_spese_client/services/tipo_spesa_service.dart';
@@ -34,11 +35,10 @@ class HomePageState extends State<Homepage> {
     });
   }
 
-
   @override
   Widget build(BuildContext context) {
-    return SizedBox.expand(
-      child: Column(
+    return Scaffold(
+      body: Column(
         children: [
           title(),
           body(),
